@@ -1,0 +1,9 @@
+/target/
+/.agents/
+/.claude/
+/EFF-junction-pr/
+.env*
+*.db*
+*.sqlite*
+*.log
+/.cargo/config.toml

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>LiAphotos</title>
+  <defs>
+    <linearGradient id="tile" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop stop-color="#36ADFF"/>
+      <stop offset=".5" stop-color="#2665FF"/>
+      <stop offset="1" stop-color="#142BD9"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="29" fill="url(#tile)"/>
+  <g fill="#fff">
+    <path d="M55 33H42Q36 33 35 39L25 92Q24 98 30 98H88Q94 98 95 92L98 79"
+          fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+    <path d="M41 81 57 57Q60 53 63 57L79 81Z"/>
+    <path fill-rule="evenodd" d="M88 19a20 20 0 0 1 20 20c0 11-12 23-18 29q-2 2-4 0C80 62 68 50 68 39a20 20 0 0 1 20-20Zm0 11a9 9 0 1 0 0 18 9 9 0 1 0 0-18Z"/>
+  </g>
+</svg>

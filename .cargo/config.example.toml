@@ -1,0 +1,2 @@
+[env]
+GPUI_SHADERS_DIR = { value = "crates/photohub-app/shaders", relative = true }
