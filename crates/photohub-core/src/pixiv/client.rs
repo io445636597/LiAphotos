@@ -6,14 +6,19 @@ use std::time::{Duration, Instant};
 use super::netx;
 use super::types::{Illust, ListResult, UserPreview, UserPreviewResult};
 
-pub const CLIENT_ID: &str = match option_env!("PIXIV_CLIENT_ID") {
-    Some(value) => value,
-    None => "",
-};
-pub const CLIENT_SECRET: &str = match option_env!("PIXIV_CLIENT_SECRET") {
-    Some(value) => value,
-    None => "",
-};
+pub(super) fn client_credentials() -> Result<(String, String), PixivError> {
+    let id = std::env::var("PIXIV_CLIENT_ID").ok();
+    let secret = std::env::var("PIXIV_CLIENT_SECRET").ok();
+    let pair = match (id, secret) {
+        (None, None) => option_env!("PIXIV_CLIENT_ID")
+            .zip(option_env!("PIXIV_CLIENT_SECRET"))
+            .map(|(a, b)| (a.to_owned(), b.to_owned())),
+        (a, b) => a.zip(b),
+    };
+    pair.filter(|(a, b)| !a.trim().is_empty() && !b.trim().is_empty())
+        .ok_or_else(|| PixivError::msg("请先设置 PIXIV_CLIENT_ID 和 PIXIV_CLIENT_SECRET，再重新启动 LiAphotos"))
+}
+
 pub const AUTH_URL: &str = "https://oauth.secure.pixiv.net/auth/token";
 pub const API_BASE: &str = "https://app-api.pixiv.net";
 pub const USER_AGENT: &str = "PixivAndroidApp/5.0.0 (Android 14; Pixel 8)";
@@ -166,9 +171,10 @@ impl Client {
                 }
             }
         }
+        let (id, secret) = client_credentials()?;
         let form = url::form_urlencoded::Serializer::new(String::new())
-            .append_pair("client_id", CLIENT_ID)
-            .append_pair("client_secret", CLIENT_SECRET)
+            .append_pair("client_id", &id)
+            .append_pair("client_secret", &secret)
             .append_pair("grant_type", "refresh_token")
             .append_pair("refresh_token", &st.refresh_token)
             .finish();

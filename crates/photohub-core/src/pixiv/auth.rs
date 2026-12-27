@@ -6,7 +6,7 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::time::Duration;
 
-use super::client::{PixivError, CLIENT_ID, CLIENT_SECRET};
+use super::client::{client_credentials, PixivError};
 use super::netx;
 use crate::userenv;
 
@@ -83,9 +83,10 @@ fn snippet(b: &[u8]) -> String {
 }
 
 pub fn exchange(verifier: &str, code: &str) -> Result<String, PixivError> {
+    let (id, secret) = client_credentials()?;
     let form = url::form_urlencoded::Serializer::new(String::new())
-        .append_pair("client_id", CLIENT_ID)
-        .append_pair("client_secret", CLIENT_SECRET)
+        .append_pair("client_id", &id)
+        .append_pair("client_secret", &secret)
         .append_pair("code", code)
         .append_pair("code_verifier", verifier)
         .append_pair("grant_type", "authorization_code")
